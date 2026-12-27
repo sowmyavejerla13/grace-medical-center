@@ -14,7 +14,7 @@ export const center = {
   phone: "0891 4115365",
   phoneLink: "+918914115365",
   email: "info@gmcvizag.com",
-  additionalEmail: "naeem_gaur@yahoo.co.in",
+  timings: "Monday to Saturday, 8:30 AM to 5:30 PM; Sunday closed",
   addressLines,
   address: addressLines.join(" "),
 };
@@ -27,7 +27,8 @@ export const wafidLinks = {
   faq: "https://wafid.com/en/faq/",
 };
 
-export const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(center.address)}`;
-export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(center.address)}&output=embed`;
+const mapAddress = "Grace Medical Center, Door No. 39-9-4/31, Flat No. 103, 1st Floor, Sheelanagar, Visakhapatnam - 530012";
+export const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapAddress)}`;
+export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapAddress)}&output=embed`;
 export const whatsappContactUrl = "https://wa.me/919312280634";
 export const whatsappUrl = `https://wa.me/919312280634?text=${encodeURIComponent("Hello Grace Medical Center, I have a question about GCC medical examination guidance.")}`;

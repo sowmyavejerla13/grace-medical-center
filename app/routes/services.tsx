@@ -156,6 +156,36 @@ export default function Services() {
         </div>
       </section>
 
+      <section aria-labelledby="prepare-title" className="section-space bg-white">
+        <div className="page-width">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Candidate preparation</p>
+            <h2 className="display-font mt-3 text-3xl font-bold tracking-[-0.04em] text-brand-dark sm:text-4xl" id="prepare-title">
+              Prepare these commonly required items
+            </h2>
+            <p className="mt-4 leading-7 text-[#5b6d62]">
+              Confirm the final requirements on the Wafid slip and the current official instructions for your candidate category.
+            </p>
+          </div>
+          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              "Blood and laboratory tests where applicable",
+              "Chest X-ray where applicable",
+              "Passport",
+              "Wafid appointment slip",
+              "Passport photographs",
+            ].map((item) => (
+              <li className="flex min-h-24 items-start gap-3 rounded-2xl border border-[#dfeae2] bg-page p-4 text-sm font-semibold leading-6 text-brand-dark" key={item}>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand text-white">
+                  <Icon className="h-4 w-4" name="check" />
+                </span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       <section aria-labelledby="official-title" className="section-space bg-white">
         <div className="page-width">
           <p className="eyebrow">Official candidate resources</p>

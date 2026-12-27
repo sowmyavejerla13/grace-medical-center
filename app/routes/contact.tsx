@@ -55,18 +55,19 @@ export default function Contact() {
                 </a>
               </li>
               <li>
-                <a className="flex min-h-11 items-center gap-3 break-all text-sm font-semibold text-brand-dark hover:text-brand" href={`mailto:${center.additionalEmail}`}>
-                  <Icon className="h-5 w-5 shrink-0 text-brand" name="message" />
-                  {center.additionalEmail}
-                </a>
-              </li>
-              <li>
                 <a className="flex min-h-11 items-center gap-3 break-all text-sm font-semibold text-brand-dark hover:text-brand" href={`mailto:${center.email}`}>
                   <Icon className="h-5 w-5 shrink-0 text-brand" name="message" />
                   {center.email}
                 </a>
               </li>
             </ul>
+            <div className="mt-5 flex items-start gap-3 border-t border-[#e8eee9] pt-5 text-sm text-brand-dark">
+              <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand" name="appointment" />
+              <div>
+                <p className="font-bold">Opening timings</p>
+                <p className="mt-1 text-[#627469]">{center.timings}</p>
+              </div>
+            </div>
             <a
               className="mt-6 inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-[#16834b] px-5 text-sm font-bold text-white transition-colors hover:bg-[#116b3d]"
               href={whatsappContactUrl}

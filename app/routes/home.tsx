@@ -101,8 +101,8 @@ export default function Home() {
               GCC pre-departure medicals · Visakhapatnam
             </p>
             <h1 className="display-font mt-6 text-[2.8rem] font-extrabold leading-[1.08] tracking-[-0.055em] text-brand-dark sm:text-6xl">
-              Your next chapter, with clear{" "}
-              <span className="text-brand">medical guidance.</span>
+              GCC Medical Centre{" "}
+              <span className="text-brand">in Vizag</span>
             </h1>
             <p className="mt-6 max-w-xl text-base leading-7 text-[#566b5f] sm:text-lg sm:leading-8">
               Grace Medical Center shares centre information for candidates
@@ -113,11 +113,17 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-bold text-white transition-colors hover:bg-brand-dark"
-                href={wafidLinks.booking}
+                href={`tel:${center.phoneLink}`}
+              >
+                <Icon className="h-5 w-5" name="phone" /> Call Now
+              </a>
+              <a
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#16834b] px-5 text-sm font-bold text-white transition-colors hover:bg-[#116b3d]"
+                href={whatsappUrl}
                 rel="noreferrer"
                 target="_blank"
               >
-                Book through Wafid <span aria-hidden="true">↗</span>
+                <Icon className="h-5 w-5" name="whatsapp" /> WhatsApp
                 <span className="sr-only">(opens in a new tab)</span>
               </a>
               <Link
@@ -139,7 +145,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="relative mx-auto w-full max-w-[500px] motion-safe:animate-[rise-in_650ms_ease-out_both]">
+          <div className="relative mx-auto hidden w-full max-w-[500px] motion-safe:animate-[rise-in_650ms_ease-out_both] md:block">
             <div className="absolute -right-4 -top-5 h-28 w-28 rounded-full bg-[#d9eee1]" aria-hidden="true" />
             <div className="absolute -bottom-5 -left-4 h-24 w-24 rounded-full bg-[#f7dedf]" aria-hidden="true" />
             <div className="relative rounded-[30px] border border-white bg-white p-5 shadow-[0_30px_90px_#0d493419] sm:p-7">
@@ -234,7 +240,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="process-title" className="section-space bg-white">
+      <section aria-labelledby="process-title" className="process-mobile-compact section-space bg-white">
         <div className="page-width">
           <div className="max-w-2xl">
             <p className="eyebrow">Candidate guide</p>
@@ -269,6 +275,37 @@ export default function Home() {
               Check candidate status ↗
             </a>
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="documents-title" className="section-space bg-page">
+        <div className="page-width">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Before your visit</p>
+            <h2 className="display-font mt-3 text-3xl font-bold tracking-[-0.04em] text-brand-dark sm:text-4xl" id="documents-title">
+              Tests and documents to keep ready
+            </h2>
+          </div>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {[
+              { icon: "laboratory" as const, title: "Blood tests", text: "Applicable blood and laboratory tests." },
+              { icon: "xray" as const, title: "Chest X-ray", text: "X-ray screening where required." },
+              { icon: "passport" as const, title: "Passport", text: "Bring your passport for verification." },
+              { icon: "appointment" as const, title: "Wafid slip", text: "Carry the issued appointment slip." },
+              { icon: "clinical" as const, title: "Passport photos", text: "Bring candidate passport photographs." },
+            ].map((item) => (
+              <article className="rounded-2xl border border-[#e2ebe5] bg-white p-5" key={item.title}>
+                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e7f3eb] text-brand">
+                  <Icon name={item.icon} />
+                </span>
+                <h3 className="display-font mt-4 font-bold text-brand-dark">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#627469]">{item.text}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-5 text-xs leading-5 text-[#63756a]">
+            Requirements vary by GCC destination, candidate category, and current official Wafid instructions.
+          </p>
         </div>
       </section>
 
@@ -313,6 +350,10 @@ export default function Home() {
                   <Icon className="h-5 w-5 shrink-0 text-brand" name="email" />
                   <span><span className="block text-xs font-medium text-[#65776c]">Email</span>{center.email}</span>
                 </a>
+                <div className="flex items-start gap-3 text-sm font-semibold text-brand-dark">
+                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand" name="appointment" />
+                  <span><span className="block text-xs font-medium text-[#65776c]">Opening timings</span>{center.timings}</span>
+                </div>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#dfeae2] pt-5">
@@ -351,7 +392,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="gallery-title" className="section-space bg-page">
+      <section aria-labelledby="gallery-title" className="hidden section-space bg-page sm:block">
         <div className="page-width">
           <div className="mb-8 max-w-2xl">
             <p className="eyebrow">Facilities & gallery</p>
@@ -378,7 +419,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section aria-labelledby="faq-preview-title" className="section-space bg-page">
+      <section aria-labelledby="faq-preview-title" className="hidden section-space bg-page sm:block">
         <div className="page-width grid gap-9 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
           <div>
             <p className="eyebrow">Candidate questions</p>

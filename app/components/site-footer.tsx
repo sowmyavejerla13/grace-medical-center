@@ -47,11 +47,11 @@ export function SiteFooter() {
                 <span>{center.email}</span>
               </a>
             </li>
-            <li>
-              <a className="footer-contact-link break-all" href={`mailto:${center.additionalEmail}`}>
-                <Icon className="footer-icon" name="message" />
-                <span>{center.additionalEmail}</span>
-              </a>
+            <li className="sm:col-span-2">
+              <div className="footer-contact-link items-start">
+                <Icon className="footer-icon mt-0.5" name="appointment" />
+                <span>{center.timings}</span>
+              </div>
             </li>
             <li className="sm:col-span-2">
               <a

@@ -260,6 +260,10 @@ button {
     padding-block: 64px;
   }
 
+  .process-mobile-compact .process-step:nth-child(n + 4) {
+    display: none;
+  }
+
   .service-card:hover,
   .country-card:hover {
     transform: none;

@@ -10,9 +10,9 @@ export function BrandLockup({ light = false }: { light?: boolean }) {
       <img
         alt=""
         className={`brand-logo ${light ? "brand-logo-footer" : ""}`}
-        height="719"
-        src="/grace-medical-center-vizag-logo.png"
-        width="2188"
+        height="613"
+        src="/grace-medical-center-vizag-logo-option-1-tight.png"
+        width="2060"
       />
     </Link>
   );
