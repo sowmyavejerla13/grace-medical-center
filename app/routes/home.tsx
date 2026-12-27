@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { CountryCards } from "../components/country-cards";
 import { Icon, type IconName } from "../components/icons";
@@ -82,6 +83,87 @@ const faqs = [
   },
 ];
 
+const candidateGuides = {
+  en: {
+    eyebrow: "Before your visit",
+    title: "Candidate quick guide",
+    documentsTitle: "Documents to bring",
+    documents: [
+      ["Passport", "Bring your passport for verification."],
+      ["Wafid slip", "Carry the issued appointment slip."],
+      ["Passport photos", "Bring candidate passport photographs."],
+    ],
+    testsTitle: "Tests that may apply",
+    tests: [
+      ["Blood and laboratory tests", "Only as required for your candidate category."],
+      ["Chest X-ray", "Only when required by applicable instructions."],
+    ],
+    note: "Requirements vary by GCC destination, candidate category, and current official Wafid instructions.",
+    stepsTitle: "Steps to follow",
+    steps: [
+      "Check appointment information through the official Wafid portal.",
+      "Attend the centre named on your appointment slip and follow its instructions.",
+      "Check your medical status through the official Wafid portal.",
+    ],
+    addressLabel: "Centre address",
+    address: center.address,
+    timingsLabel: "Centre timings",
+    timings: "Monday to Saturday, 8:30 AM to 5:30 PM; Sunday closed",
+  },
+  te: {
+    eyebrow: "మీ సందర్శనకు ముందు",
+    title: "అభ్యర్థుల కోసం త్వరిత సమాచారం",
+    documentsTitle: "తీసుకురావాల్సిన పత్రాలు",
+    documents: [
+      ["పాస్‌పోర్ట్", "ధృవీకరణ కోసం మీ పాస్‌పోర్ట్ తీసుకురండి."],
+      ["వఫీద్ స్లిప్", "జారీ చేసిన అపాయింట్‌మెంట్ స్లిప్ తీసుకురండి."],
+      ["పాస్‌పోర్ట్ సైజు ఫోటోలు", "అభ్యర్థి పాస్‌పోర్ట్ సైజు ఫోటోలు తీసుకురండి."],
+    ],
+    testsTitle: "వర్తించవచ్చు అనుకునే పరీక్షలు",
+    tests: [
+      ["రక్త మరియు ప్రయోగశాల పరీక్షలు", "మీ అభ్యర్థి వర్గానికి అవసరమైతే మాత్రమే."],
+      ["ఛాతీ ఎక్స్-రే", "వర్తించే సూచనల ప్రకారం అవసరమైతే మాత్రమే."],
+    ],
+    note: "అవసరాలు గమ్య దేశం, అభ్యర్థి వర్గం మరియు ప్రస్తుత అధికారిక వఫీద్ సూచనలపై ఆధారపడి ఉంటాయి.",
+    stepsTitle: "అనుసరించాల్సిన దశలు",
+    steps: [
+      "అధికారిక వఫీద్ పోర్టల్‌లో అపాయింట్‌మెంట్ వివరాలు చూడండి.",
+      "మీ అపాయింట్‌మెంట్ స్లిప్‌లో పేర్కొన్న కేంద్రానికి వెళ్లి, అందులోని సూచనలు పాటించండి.",
+      "అధికారిక వఫీద్ పోర్టల్‌లో మీ వైద్య స్థితిని తనిఖీ చేయండి.",
+    ],
+    addressLabel: "కేంద్రం చిరునామా",
+    address: "డోర్ నం. 39-9-4/31, ఫ్లాట్ నం. 103, మొదటి అంతస్తు, అయ్యప్ప స్వామి ఆలయం పక్కన, షీలానగర్, విశాఖపట్నం - 530012.",
+    timingsLabel: "కేంద్రం పని వేళలు",
+    timings: "సోమవారం నుండి శనివారం, ఉదయం 8:30 నుండి సాయంత్రం 5:30 వరకు; ఆదివారం సెలవు.",
+  },
+  hi: {
+    eyebrow: "आने से पहले",
+    title: "उम्मीदवारों के लिए ज़रूरी जानकारी",
+    documentsTitle: "साथ लाने वाले दस्तावेज़",
+    documents: [
+      ["पासपोर्ट", "सत्यापन के लिए अपना पासपोर्ट लाएँ।"],
+      ["वफीद स्लिप", "जारी की गई अपॉइंटमेंट स्लिप साथ लाएँ।"],
+      ["पासपोर्ट आकार की तस्वीरें", "उम्मीदवार की पासपोर्ट आकार की तस्वीरें लाएँ।"],
+    ],
+    testsTitle: "लागू हो सकने वाली जाँच",
+    tests: [
+      ["रक्त और प्रयोगशाला जाँच", "केवल आपकी उम्मीदवार श्रेणी के लिए आवश्यक होने पर।"],
+      ["छाती का एक्स-रे", "लागू निर्देशों के अनुसार आवश्यक होने पर ही।"],
+    ],
+    note: "ज़रूरतें GCC देश, उम्मीदवार की श्रेणी और वफीद के मौजूदा आधिकारिक निर्देशों पर निर्भर करती हैं।",
+    stepsTitle: "आगे के चरण",
+    steps: [
+      "आधिकारिक वफीद पोर्टल पर अपॉइंटमेंट की जानकारी देखें।",
+      "अपनी अपॉइंटमेंट स्लिप में दिए गए केंद्र पर जाएँ और उसके निर्देशों का पालन करें।",
+      "आधिकारिक वफीद पोर्टल पर अपनी मेडिकल स्थिति देखें।",
+    ],
+    addressLabel: "केंद्र का पता",
+    address: "डोर नं. 39-9-4/31, फ्लैट नं. 103, पहली मंज़िल, अयप्पा स्वामी मंदिर के पास, शीलानगर, विशाखापत्तनम - 530012।",
+    timingsLabel: "केंद्र का समय",
+    timings: "सोमवार से शनिवार, सुबह 8:30 से शाम 5:30 बजे तक; रविवार बंद।",
+  },
+} as const;
+
 export function meta() {
   return pageMetadata(
     "Grace Medical Center | GCC Visa Medicals in Vizag",
@@ -90,6 +172,10 @@ export function meta() {
 }
 
 export default function Home() {
+  const [guideLanguage, setGuideLanguage] =
+    useState<keyof typeof candidateGuides>("en");
+  const guide = candidateGuides[guideLanguage];
+
   return (
     <>
       <section className="relative overflow-hidden bg-page">
@@ -280,32 +366,97 @@ export default function Home() {
 
       <section aria-labelledby="documents-title" className="section-space bg-page">
         <div className="page-width">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Before your visit</p>
-            <h2 className="display-font mt-3 text-3xl font-bold tracking-[-0.04em] text-brand-dark sm:text-4xl" id="documents-title">
-              Tests and documents to keep ready
-            </h2>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+            <div className="max-w-2xl" lang={guideLanguage}>
+              <p className="eyebrow">{guide.eyebrow}</p>
+              <h2 className="display-font mt-3 text-3xl font-bold tracking-[-0.04em] text-brand-dark sm:text-4xl" id="documents-title">
+                {guide.title}
+              </h2>
+            </div>
+            <div aria-label="Select guide language" className="flex w-fit rounded-xl border border-[#cbded1] bg-white p-1" role="group">
+              {([
+                ["en", "English"],
+                ["te", "తెలుగు"],
+                ["hi", "हिन्दी"],
+              ] as const).map(([language, label]) => (
+                <button
+                  aria-pressed={guideLanguage === language}
+                  className={`min-h-10 rounded-lg px-3 text-sm font-semibold transition-colors ${guideLanguage === language ? "bg-brand text-white" : "text-brand-dark hover:bg-page"}`}
+                  key={language}
+                  lang={language}
+                  onClick={() => setGuideLanguage(language)}
+                  type="button"
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {[
-              { icon: "laboratory" as const, title: "Blood tests", text: "Applicable blood and laboratory tests." },
-              { icon: "xray" as const, title: "Chest X-ray", text: "X-ray screening where required." },
-              { icon: "passport" as const, title: "Passport", text: "Bring your passport for verification." },
-              { icon: "appointment" as const, title: "Wafid slip", text: "Carry the issued appointment slip." },
-              { icon: "clinical" as const, title: "Passport photos", text: "Bring candidate passport photographs." },
-            ].map((item) => (
-              <article className="rounded-2xl border border-[#e2ebe5] bg-white p-5" key={item.title}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#e7f3eb] text-brand">
-                  <Icon name={item.icon} />
-                </span>
-                <h3 className="display-font mt-4 font-bold text-brand-dark">{item.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-[#627469]">{item.text}</p>
-              </article>
-            ))}
+          <div className="mt-8 grid gap-8 lg:grid-cols-2">
+            <div lang={guideLanguage}>
+              <h3 className="display-font text-lg font-bold text-brand-dark">{guide.documentsTitle}</h3>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-3">
+                {guide.documents.map(([title, text], index) => (
+                  <li className="rounded-2xl border border-[#e2ebe5] bg-white p-4" key={title}>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e7f3eb] text-brand">
+                      <Icon name={(["passport", "appointment", "clinical"] as const)[index]} />
+                    </span>
+                    <h4 className="display-font mt-3 font-bold text-brand-dark">{title}</h4>
+                    <p className="mt-1 text-sm leading-6 text-[#627469]">{text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div lang={guideLanguage}>
+              <h3 className="display-font text-lg font-bold text-brand-dark">{guide.testsTitle}</h3>
+              <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                {guide.tests.map(([title, text], index) => (
+                  <li className="rounded-2xl border border-[#e2ebe5] bg-white p-4" key={title}>
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e7f3eb] text-brand">
+                      <Icon name={(["laboratory", "xray"] as const)[index]} />
+                    </span>
+                    <h4 className="display-font mt-3 font-bold text-brand-dark">{title}</h4>
+                    <p className="mt-1 text-sm leading-6 text-[#627469]">{text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <p className="mt-5 text-xs leading-5 text-[#63756a]">
-            Requirements vary by GCC destination, candidate category, and current official Wafid instructions.
-          </p>
+          <div className="mt-8 grid gap-6 border-t border-[#dfeae2] pt-6 lg:grid-cols-2">
+            <div lang={guideLanguage}>
+              <h3 className="display-font font-bold text-brand-dark">{guide.stepsTitle}</h3>
+              <ol className="mt-3 space-y-2">
+                {guide.steps.map((step, index) => (
+                  <li className="flex items-start gap-3 text-sm leading-6 text-[#5b6d62]" key={step}>
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#e6f3eb] text-xs font-bold text-brand">
+                      {index + 1}
+                    </span>
+                    {step}
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                <a className="text-sm font-bold text-brand underline decoration-[#9cc9aa] underline-offset-4 hover:text-brand-dark" href={wafidLinks.booking} rel="noreferrer" target="_blank">
+                  Wafid ↗ <span className="sr-only">(opens in a new tab)</span>
+                </a>
+                <a className="text-sm font-bold text-brand underline decoration-[#9cc9aa] underline-offset-4 hover:text-brand-dark" href={wafidLinks.status} rel="noreferrer" target="_blank">
+                  {guideLanguage === "te" ? "స్థితి తనిఖీ ↗" : guideLanguage === "hi" ? "स्थिति देखें ↗" : "Check status ↗"}
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+            <div className="space-y-4" lang={guideLanguage}>
+              <div>
+                <h3 className="display-font font-bold text-brand-dark">{guide.addressLabel}</h3>
+                <address className="mt-2 text-sm not-italic leading-6 text-[#5b6d62]">{guide.address}</address>
+              </div>
+              <p className="text-sm leading-6 text-[#5b6d62]">
+                <span className="font-bold text-brand-dark">{guide.timingsLabel}: </span>
+                {guide.timings}
+              </p>
+              <p className="text-xs leading-5 text-[#63756a]">{guide.note}</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -323,21 +474,7 @@ export default function Home() {
           </div>
           <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch">
             <div className="flex flex-col rounded-3xl border border-[#dfeae2] bg-page p-5 sm:p-7">
-              <div className="flex gap-4">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#e6f3eb] text-brand">
-                  <Icon name="location" />
-                </span>
-                <div>
-                  <h3 className="display-font font-bold text-brand-dark">Centre address</h3>
-                  <address className="mt-2 text-sm not-italic leading-6 text-[#5b6d62]">
-                    {center.addressLines.map((line) => (
-                      <span className="block" key={line}>{line}</span>
-                    ))}
-                  </address>
-                </div>
-              </div>
-
-              <div className="mt-6 grid gap-3 border-t border-[#dfeae2] pt-5">
+              <div className="grid gap-3">
                 <a className="flex items-center gap-3 text-sm font-semibold text-brand-dark transition-colors hover:text-brand" href={`tel:${center.phoneLink}`}>
                   <Icon className="h-5 w-5 shrink-0 text-brand" name="phone" />
                   <span><span className="block text-xs font-medium text-[#65776c]">Centre phone</span>{center.phone}</span>
@@ -350,10 +487,6 @@ export default function Home() {
                   <Icon className="h-5 w-5 shrink-0 text-brand" name="email" />
                   <span><span className="block text-xs font-medium text-[#65776c]">Email</span>{center.email}</span>
                 </a>
-                <div className="flex items-start gap-3 text-sm font-semibold text-brand-dark">
-                  <Icon className="mt-0.5 h-5 w-5 shrink-0 text-brand" name="appointment" />
-                  <span><span className="block text-xs font-medium text-[#65776c]">Opening timings</span>{center.timings}</span>
-                </div>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#dfeae2] pt-5">
